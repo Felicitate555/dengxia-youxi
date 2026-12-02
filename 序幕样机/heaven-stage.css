@@ -1,0 +1,62 @@
+.celestial-set {position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#bd8752;--floor:14%;}
+.palace-paper,.heaven-horde,.heaven-flare {position:absolute;inset:0;pointer-events:none;}
+.palace-paper {background:linear-gradient(0deg,#5f321f26,transparent 34%),url("../art/heaven-palace.webp") center 56%/100% 100%;transition:filter .8s;}
+.celestial-set[data-act="0"] .palace-paper {filter:sepia(.12) saturate(.83);}
+.celestial-set[data-act="2"] .palace-paper {filter:saturate(.87) brightness(.91);}
+.heaven-horde {opacity:.21;filter:sepia(.7);mask-image:linear-gradient(0deg,transparent 16%,black 32%);}
+.heaven-horde img {position:absolute;height:25%;bottom:22%;left:calc(var(--rank)*12.3% - 3%);object-fit:contain;}
+.celestial-set[data-act="0"] .heaven-horde {opacity:.075;} .celestial-set[data-act="1"] .heaven-horde {opacity:.12;}
+.heaven-hero,.heaven-foe {position:absolute;bottom:var(--floor);height:72%;width:28%;transform:translateX(-50%);pointer-events:none;}
+.heaven-hero {left:var(--actor);z-index:2;} .heaven-foe {left:var(--enemy);height:53%;width:21%;transform:translateX(-50%) scaleX(var(--foe-facing));}
+.heaven-foe img {width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 95%;transition:transform .22s;filter:drop-shadow(2px 3px 2px #5c331b59);}
+.hero-orient,.hero-motion {position:absolute;inset:0;transform-origin:50% 97%;} .hero-orient {transform:scaleX(var(--facing));}
+.hero-fallback {display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:50% 100%;filter:drop-shadow(2px 4px 2px #532d1766);}
+.celestial-set[data-phase="windup"] .hero-motion {transform:rotate(-4deg) scaleY(.96);}
+.celestial-set[data-phase="strike"] .hero-motion {transform:translateX(8%) rotate(4deg);}
+.celestial-set[data-phase="recover"] .hero-motion {animation:king-settle .38s ease-out both;}
+.celestial-set.march[data-phase="idle"] .hero-motion {animation:king-stride .32s ease-in-out infinite alternate;}
+.celestial-set.contact .heaven-foe img {transform:translateX(7%) rotate(9deg);}
+.celestial-set.foe-tell .heaven-foe img {transform:translateX(5%) rotate(7deg);}
+.celestial-set.foe-strike .heaven-foe img {transform:translateX(-12%) rotate(-8deg);transition-duration:.1s;}
+.heaven-mark {position:absolute;left:var(--mark);bottom:calc(var(--floor) - 4%);transform:translateX(-50%);width:14%;text-align:center;color:#fff2c4;font:700 clamp(12px,1vw,17px)/1.25 var(--serif);}
+.heaven-mark i {display:block;height:clamp(8px,2vh,17px);border:2px solid #fff1b6;border-radius:50%;box-shadow:0 0 0 2px #9e5729,inset 0 0 9px #efb960;background:#ffdf9a77;}
+.heaven-mark span {display:inline-block;margin-top:3px;padding:2px 8px;background:#56351de8;border:1px solid #e0b570;white-space:nowrap;}
+.enemy-banner {position:absolute;left:var(--enemy);bottom:calc(var(--floor) + 48%);transform:translateX(16%);font:700 clamp(14px,2.2vw,29px) var(--serif);color:#ffdaa0;background:#80422d;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);padding:3px 9px 13px;transition:transform .24s,opacity .2s;}
+.celestial-set[data-beat="open"] .enemy-banner {transform:translateX(65%) rotate(23deg);background:#345343;}
+.celestial-set[data-beat="rest"] .enemy-banner {opacity:.3;}
+.heaven-flare {box-shadow:inset 0 0 45px #532b1750;}
+@keyframes king-stride {from {transform:rotate(-2deg);} to {transform:rotate(2deg) translateY(-1.4%);}}
+@keyframes king-settle {from {transform:translateX(5%) rotate(3deg);} to {transform:none;}}
+@media(orientation:portrait) { .celestial-set {--floor:22%;}.palace-paper {background-size:cover;}.heaven-hero {width:43%;height:58%;}.heaven-foe {width:33%;height:44%;}.enemy-banner {bottom:52%;}.heaven-mark {width:22%;}.heaven-horde img {height:17%;bottom:28%;} }
+@media(prefers-reduced-motion:reduce) {.hero-motion {animation:none!important;}.celestial-set * {transition:none!important;}}
+.celestial-set {container-type:size;}
+.heaven-camera,.palace-dusk,.ink-shutters {position:absolute;inset:0;pointer-events:none;}
+.heaven-camera {transform:translateX(var(--shake,0px)) scale(var(--zoom,1));transform-origin:50% 69%;}
+.palace-dusk {background:radial-gradient(ellipse at var(--actor) 54%,#54392444,#20130ddd 75%);opacity:var(--shade,0);}
+.heaven-avatar {position:absolute;left:var(--actor);bottom:20%;width:68%;height:76%;object-fit:contain;transform:translateX(-50%) scaleX(var(--facing));opacity:var(--avatar,0);pointer-events:none;}
+.heaven-effects {position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;}
+.heaven-hero {aspect-ratio:.70;width:auto;height:min(71cqh,52cqw);bottom:calc(var(--floor) + var(--lift,0%));}
+.celestial-set .hero-motion.rig-ready {animation:none;transform:none;}
+.wukong-rig {z-index:1;}
+.rig-ready .hero-fallback {display:none;}
+.celestial-set[data-finisher] .hero-motion {animation:none;transform:rotate(var(--lean)) scale(var(--size));}
+.celestial-set[data-finisher] :is(.enemy-banner,.heaven-mark) {visibility:hidden;}
+.celestial-set[data-finisher] .heaven-foe {opacity:var(--foe-alpha);transform:translateX(calc(-50% + var(--recoil))) rotate(var(--fall)) scaleX(var(--foe-facing));transform-origin:50% 93%;}
+.celestial-set[data-finisher] .heaven-horde img {opacity:var(--foe-alpha);transform:translateX(var(--recoil)) rotate(var(--fall));transform-origin:50% 94%;}
+.ink-shutters {display:none;overflow:hidden;z-index:4;}
+[data-finisher] .ink-shutters {display:block;}
+.ink-shutters i {position:absolute;left:0;width:100%;height:58%;background:linear-gradient(115deg,#140d0b,#241711 62%,#130d0a);}
+.ink-shutters i:first-child {top:0;clip-path:polygon(0 0,100% 0,100% 92%,66% 97%,36% 94%,0 100%);transform:translateY(calc(0% - var(--aperture,106%)));}
+.ink-shutters i:last-child {bottom:0;clip-path:polygon(0 11%,36% 3%,64% 7%,100% 0,100% 100%,0 100%);transform:translateY(var(--aperture,106%));}
+#battle #finisher-veil:not([hidden]) {align-items:end;padding:0 4% 2.6%;background:linear-gradient(0deg,#20120bd6,transparent 23%);animation:none;}
+#finisher-veil small {display:none;}
+#battle #finisher-line {font-size:clamp(21px,2.8vw,49px);color:#ffe8b4;letter-spacing:.12em;text-shadow:0 2px 5px #251107,0 1px 14px #1f1008;}
+#battle:has(#finisher-veil:not([hidden])) :is(.fight-head,.fight-controls) {visibility:hidden;}
+@media (orientation:portrait) {.heaven-hero {height:min(67cqh,66cqw);}}
+/* Leave space above the crown for the full-length staff's backswing. */
+.celestial-set:not([data-finisher]) .heaven-hero {height:min(60cqh,52cqw);}
+.celestial-set:not([data-finisher]) .heaven-foe {height:min(45cqh,39cqw);}
+@media (orientation:portrait) {
+    .celestial-set:not([data-finisher]) .heaven-hero {height:min(54cqh,66cqw);}
+    .celestial-set:not([data-finisher]) .heaven-foe {height:min(41cqh,50cqw);}
+}

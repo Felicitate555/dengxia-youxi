@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202a29">
+  <title>灯下有戏 · 皮影练功房</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M6 8h36v32H6zM10 12h28M11 36h26M11 15q13 11 26 0M13 17v14m22-14v14M16 33h16M23 22v10m-4-3 4-5 6 4m-6-9q2-4 5 0l-2 3h-3z"/></svg><div><strong>灯下有戏</strong><span>中国皮影互动练功房</span></div></div>
+    <div class="mast-actions"><button id="sound" type="button" aria-pressed="false"><span aria-hidden="true">♪</span><span id="soundLabel">音效关</span></button><button id="help" type="button" class="round" aria-label="玩法说明">?</button></div>
+  </header>
+  <main>
+    <div class="heading"><div><p class="subhead"><i></i> 皮影身段课</p><h1>掌上练功房</h1></div><div class="progress-label"><span id="progressCaption">习艺进度</span><b id="progressCount">0 / 4</b></div></div>
+    <div class="desk">
+      <section class="theater" aria-label="影戏舞台">
+        <div class="stagebar"><span><i class="lamp"></i><b id="stageStatus">灯幕已就位</b></span><span id="stageScene">第一折 · 走台步</span></div>
+        <div class="stage-view">
+          <div id="stage" class="screen" tabindex="0" aria-label="皮影戏台，可用左右方向键移动"></div>
+          <aside id="cameraPreview" class="camera-preview" aria-label="摄像头预览" hidden>
+            <div class="camera-picture">
+              <video id="cameraVideo" muted playsinline aria-hidden="true"></video>
+              <div class="camera-guide" aria-hidden="true"></div>
+              <i id="cameraPoint" class="camera-point" aria-hidden="true" hidden></i>
+            </div>
+            <div class="camera-caption">
+              <strong id="cameraTracking">等待画面</strong>
+              <span>掌心朝前，食指在框内左右移动</span>
+            </div>
+          </aside>
+        </div>
+        <div class="stagefoot"><span class="cue-mark">锣点</span><span id="cue" aria-live="polite">选好操纵方式，便可开练。</span></div>
+      </section>
+      <aside class="score" aria-label="当前身段">
+        <div class="scoretop"><span id="chapter">第一折</span><span class="scoreseal" aria-hidden="true">戏谱</span></div>
+        <h2 id="lesson">走台步</h2><p id="lessonIntro" class="intro"></p>
+        <div id="steps" class="steps"></div>
+        <div class="controlblock"><p id="modeTitle" class="field-title">选一种操纵方式</p>
+          <div class="modes"><button id="touch" type="button" aria-pressed="false"><span aria-hidden="true">✥</span> 触控 / 键盘</button><button id="camera" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 16"><rect x="1.5" y="4" width="12" height="10" rx="2"/><path d="m13.5 7 5-3v10l-5-3z"/></svg> 摄像头</button></div>
+          <p id="modeHint" class="modehint" role="status"></p>
+        </div>
+        <button id="next" type="button" class="next" hidden></button>
+      </aside>
+    </div>
+    <section class="controls" aria-label="操杆控制"><div class="control-title"><span class="control-icon" aria-hidden="true">〽</span><div><strong>操杆台</strong><small id="controlHint">开练后解锁操杆</small></div></div><div id="keys" class="keys"><div class="walkkeys"><button id="left" aria-label="向左走" disabled>←</button><button id="right" aria-label="向右走" disabled>→</button><span>移步</span></div><button id="middle" class="actionkey" disabled aria-pressed="false"><kbd>S</kbd><span>抬臂</span></button><button id="thumb" class="actionkey" disabled aria-pressed="false"><kbd>D</kbd><span>合手</span></button></div></section>
+    <section class="repertoire"><h2>习艺折目</h2><ol id="repertoire"></ol></section>
+  </main>
+  <dialog id="manual"><div class="manualhead"><span class="subhead"><i></i> 操影须知</span><button id="closeHelp" aria-label="关闭说明">×</button></div><h2>如何操影</h2><p><b>触控 / 键盘</b><br>点选或拖动灯幕，让影人走到指尖处。也可按住左右方向键走动。点「抬臂」或按 S 切换抬起、放下，点「合手」或按 D 切换接住、松开。</p><p><b>摄像头</b><br>让一只手的掌心朝向镜头，张开食指后左右移动。中指伸直抬臂、弯曲落臂。拇指收向掌心接信、展开交信。跟随戏谱逐步加入手指，动作稍停片刻。</p><p>练习中可随时切换操纵方式。摄像头画面只在本机处理。</p></dialog>
+  <script type="module" src="./game.js"></script>
+</body></html>

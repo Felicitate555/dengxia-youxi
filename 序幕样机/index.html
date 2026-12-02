@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100c0a">
+  <title>灯下有戏 · 掌影戏案</title>
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="stylesheet" href="heaven.css">
+  <link rel="stylesheet" href="heaven-stage.css">
+</head>
+<body>
+  <main id="play" data-scene="title">
+    <div id="world" class="world" aria-hidden="true"></div>
+    <div class="light-leak" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <header class="theater-bar performance-tools">
+      <button class="wordmark" id="home" aria-label="返回片头"><i aria-hidden="true">灯</i><span>灯下有戏</span></button>
+      <span id="location" class="location">序幕 · 幕外</span>
+      <div class="bar-actions">
+        <button id="sound" type="button" aria-label="游戏声音" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 5 6m0-6-5 6"/></svg>
+          <span aria-hidden="true">有声</span>
+        </button>
+        <button id="fullscreen" type="button">⛶ <span>全屏</span></button>
+      </div>
+    </header>
+    <section id="title" class="panel title">
+      <p class="eyebrow">互动皮影戏</p>
+      <h1>灯下有戏</h1>
+      <p class="lede">河风吹得灯火将灭。<br>师傅将签杆递给你，今晚，由你来掌影。</p>
+      <button id="enter" class="primary" disabled>掀帘入席 <span aria-hidden="true">↗</span></button>
+    </section>
+    <section id="story" class="panel story" hidden>
+      <div class="intertitle">
+        <p class="eyebrow" id="story-kicker">序幕 · 一盏灯</p>
+        <h2 id="story-line" tabindex="-1"></h2>
+        <p id="story-detail"></p>
+      </div>
+      <div class="story-actions"><button id="next-story" class="primary">继续</button><button id="skip-story" class="secondary">跳过序幕</button></div>
+    </section>
+    <section id="setup" class="panel setup" hidden>
+      <div class="setup-copy">
+        <p class="eyebrow">登台前</p>
+        <h2 tabindex="-1">选一种操纵方式</h2>
+        <p class="setup-note">用手牵影，或在幕上拖动。开场后也能切换。</p>
+        <div class="mode-switch" role="group" aria-label="操纵方式">
+          <button id="choose-camera" aria-pressed="false">
+            <svg viewBox="0 0 80 64" aria-hidden="true"><path d="m16 42 8 10q4 6 12 6h8q8-2 10-10l6-24q2-6-3-7-3 0-5 5l-4 11 3-22q0-6-4-6-4 0-5 6l-3 19 1-24q0-5-4-5t-4 6l-1 24-4-17q-1-5-5-4-3 1-2 7l4 25-9-7q-6-4-8 1z"/><path class="rods" d="m36 47 17 15m-6-24 22 20"/></svg>
+            <strong>摄像头操影</strong><small>掌心向前，让指尖牵动影人</small>
+          </button>
+          <button id="choose-direct" aria-pressed="true">
+            <svg viewBox="0 0 80 64" aria-hidden="true"><path d="M8 10h61v38H49m-23 0H8zM16 17h45M15 55h12m-7-3-4 3 4 3"/><path d="m34 47-1-20q0-5 4-5 3 0 4 4l2 11q3-4 7-1 4-1 6 2 5-1 7 3l2 10-4 8H45l-12-9-6-9q-2-5 3-4z"/></svg>
+            <strong>触控 / 鼠标</strong><small>在幕上拖动，也可用方向键</small>
+          </button>
+        </div>
+        <div class="setup-foot"><div id="setup-feed"></div><div>
+        <button id="start" class="primary">开始试影 <span aria-hidden="true">↗</span></button>
+        <button id="resume" class="secondary" hidden>回到戏单</button>
+        <p id="start-hint" class="fine" role="status">用指尖拖动灯幕，也可按左右方向键。</p></div></div>
+      </div>
+    </section>
+    <section id="practice" class="panel practice" hidden aria-label="掌上练功房">
+      <div class="scene-heading"><p class="eyebrow" id="scene-part">幕后试影</p><h2 id="scene-name" tabindex="-1">掌上练功房</h2><div class="step-ledger"><p id="progress" aria-label="进度"></p><span id="cue-beats" aria-hidden="true"></span></div></div>
+      <div id="touch-pad" class="touch-pad" aria-label="拖动控制影偶，键盘使用左右方向键"></div>
+      <div class="practice-actions"><button id="leave-act" class="secondary performance-tools" hidden>戏单</button><button id="alternate" class="secondary performance-tools">切换操控</button><button id="direct-action" class="primary" hidden>抬镜</button></div>
+      <div class="coach" id="coach" aria-live="polite" aria-atomic="true">
+        <span class="coach-seal" aria-hidden="true">师</span>
+        <div><strong id="coach-title"></strong><p id="coach-line"></p></div>
+      </div>
+      <button id="open-act" class="primary open-act" hidden>去选戏 <span aria-hidden="true">↗</span></button>
+    </section>
+    <section id="repertoire" class="panel repertoire" hidden aria-label="戏案选本">
+      <div class="shelf-intro"><p class="eyebrow">掌影人 · 戏案</p><h2 tabindex="-1">今夜演哪一本？</h2><p>“签子拿稳了。今晚这台戏，你来挑。”</p></div>
+      <div class="book-shelf">
+        <button id="book-river" class="playbook river-book"><span class="book-picture" aria-hidden="true"></span><span class="book-type">文戏 · 单手操影</span><strong>河灯三折</strong><small>提一盏河灯，送一封平安信。</small><span class="book-foot"><span aria-label="复杂指数二星，满分五星">复杂指数 <b>★★<i>☆☆☆</i></b></span><em id="river-book-state">翻开戏本 ↗</em></span></button>
+        <button id="book-heaven" class="playbook heaven-book"><span class="book-picture" aria-hidden="true"></span><span class="book-type">武戏 · 双手操影</span><strong>大闹天宫</strong><small>通明殿外，一棒独对漫天雷将。</small><span class="book-foot"><span aria-label="复杂指数五星，满分五星">复杂指数 <b>★★★★★</b></span><em id="heaven-book-state">翻开戏本 ↗</em></span></button>
+      </div>
+      <button id="shelf-practice" class="secondary">回练功房</button>
+    </section>
+    <section id="legend" class="panel legend" hidden>
+      <div class="legend-portrait" aria-hidden="true"></div>
+      <div class="legend-copy"><button class="plain-back" id="legend-back">‹ 返回戏案</button><p class="eyebrow">大闹天宫 · 武戏</p><h2 tabindex="-1">鏖战通明殿</h2>
+        <p class="legend-prose">八卦炉翻，金睛初开。王灵官执鞭当殿，三十六雷将已至。今夜，你执大圣的主签。</p>
+        <div class="act-slips" role="group" aria-label="选择起演幕次">
+          <button data-heaven-act="0">一 · 炉开见天</button><button data-heaven-act="1">二 · 金鞭当关</button><button data-heaven-act="2">三 · 六臂齐天</button>
+        </div>
+        <p id="legend-note"></p><div class="legend-entry"><button class="primary" id="heaven-start">双手试签 ↗</button><button class="secondary" id="legend-mode"></button></div>
+        <p class="source-note">据《西游记》第七回改编 · 双手走位与应拍　<a href="../audio/credits.txt" target="_blank" rel="noopener">声音鸣谢</a></p>
+      </div>
+    </section>
+    <section id="battle" class="panel battle" hidden aria-label="鏖战通明殿">
+      <div class="scene-heading fight-head"><p class="eyebrow" id="fight-chapter"></p><h2 id="fight-title" tabindex="-1">鏖战通明殿</h2>
+        <div class="fight-gauges"><span>护灯 <b id="fight-life"></b></span><label>气力 <meter id="fight-breath" min="0" max="3" value="3"></meter></label><span>棍意 <b id="fight-energy"></b></span></div></div>
+      <div class="coach fight-caption" aria-live="polite" aria-atomic="true"><span class="coach-seal" aria-hidden="true">师</span><div><strong id="fight-state"></strong><p id="fight-tip"></p></div></div>
+      <aside id="pair-preview" aria-label="双手取景" hidden><video id="pair-video" playsinline muted></video><canvas id="pair-points" aria-hidden="true"></canvas><span>左 · 走位　右 · 出棒</span></aside>
+      <div class="fight-frame"><div id="heaven-stage"></div>
+        <div id="fight-card" hidden><div><p class="eyebrow" id="fight-card-kicker"></p><h3 id="fight-card-title" tabindex="-1"></h3><p id="fight-card-text"></p><button id="fight-advance" class="primary"></button><button id="fight-redo" class="secondary" hidden>重演本幕</button></div></div>
+        <div id="finisher-veil" hidden><div><small>齐天大圣</small><p id="finisher-line"></p></div></div>
+      </div>
+      <div class="fight-controls"><div id="direct-duel"><label>走位 <input id="fight-move" type="range" min="14" max="86" value="46" aria-label="左右走位"></label><button id="fight-swing" class="primary">出棒 <small>按住蓄力</small></button><button id="fight-seal" class="secondary" disabled>结印 <small>按住再松</small></button></div>
+        <div id="pair-tip" hidden role="status"></div><div class="fight-menu performance-tools"><button class="plain-back" id="duel-toggle"></button><button class="plain-back" id="battle-leave">回戏案</button></div></div>
+    </section>
+    <section id="heavenEnd" class="panel heaven-end" hidden><div class="end-copy"><p class="eyebrow">大闹天宫 · 落幕</p><h2 tabindex="-1">一棒定乾坤</h2><p>通明殿外，鞭棒未分胜负。三面六臂齐展，众雷将一时不能近身。</p>
+      <p id="heaven-seals"></p><button id="end-reprise" class="primary">重演末幕 ↗</button><button id="end-shelf" class="secondary">回戏案</button></div></section>
+    <section id="act" class="panel act" hidden>
+      <div class="folio"><p class="eyebrow">《灯下有戏》原创习艺剧目</p><h2 tabindex="-1">河灯三折</h2>
+        <p id="bill-note"></p><div id="playbill"></div>
+        <button class="secondary" id="river-back">回戏案</button><button class="secondary" id="rehearse">回练功房</button></div>
+    </section>
+    <section id="result" class="panel act" hidden>
+      <div class="folio"><p id="result-part" class="eyebrow"></p><h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-story"></p><p id="result-score"></p>
+        <button class="primary" id="next-act"></button> <button class="secondary" id="encore">重演本折</button>
+      </div>
+    </section>
+    <aside id="hand-panel" class="hand-panel" hidden aria-label="手势取景">
+      <div class="hand-view">
+        <video id="video" muted playsinline aria-hidden="true"></video>
+        <canvas id="skeleton" aria-hidden="true"></canvas>
+        <div class="hand-guide" aria-hidden="true"></div>
+        <span class="feed-label"><i></i> 手势取景</span>
+      </div>
+      <p id="hand-status" role="status">等待摄像头</p>
+    </aside>
+    <div id="shutter" class="shutter" aria-hidden="true"></div>
+  </main>
+  <script type="module" src="prototype.js"></script>
+</body>
+</html>
