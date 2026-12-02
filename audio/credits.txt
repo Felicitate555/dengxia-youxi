@@ -1,0 +1,38 @@
+《灯下有戏》音频来源
+
+配乐  Lotus Pond、Dragon Dance（循环版）
+作曲素材由 BiteMe Games 发布，收录于 Chinese Game Music。
+https://bitemegames.itch.io/chinese-game-music
+
+开幕与身段木响  SignatureSoundsOrg
+Wood Block Percussion UI Click 1 Processed 3，Freesound 882369
+https://freesound.org/people/SignatureSoundsOrg/sounds/882369/
+
+接信与递信  Aurelon
+Opening and closing a letter，Freesound 698199
+https://freesound.org/people/Aurelon/sounds/698199/
+
+渡口环境  TRP
+Gentle lapping lake water waves，Freesound 573163
+https://freesound.org/people/TRP/sounds/573163/
+
+通明殿念白与终式  选自项目提供的录音「11月30日(1).mp3」。
+终式按剧本台词剪辑，“破”字取自同一录音里的“破铜烂铁”。
+
+大闹天宫对打与终式拟音  本项目原创程序合成。
+轻重挥棒、棍木相击、金箍与鼓腔余振、落空风尾及终式云涌、落棒和碎屑声由滤波噪声、振动模态与鼓膜衰减合成。
+对应文件为 staff-swing-light.wav、staff-swing-heavy.wav、staff-hit-light.wav、staff-hit-heavy.wav、staff-pass.wav 和 heaven-finish-foley.wav。
+
+《鏖战通明殿》实录锣鼓
+来自北京戏曲打击乐数据集 Beijing Opera Percussion Instrument Dataset。演奏 Ying Wan，录音 Mi Tian，Freesound 上传 ajaysm。数据集作者 Mi Tian、Ajay Srinivasamurthy、Mark Sandler、Xavier Serra。本作对下列单击录音做了裁切、滤波、响度调整和重新编排。
+板鼓 https://freesound.org/s/222159/  https://freesound.org/s/222138/
+大锣 https://freesound.org/s/222216/  小锣 https://freesound.org/s/222325/  铙钹 https://freesound.org/s/222258/
+下载包内单击录音的署名许可 CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+数据集页标注 CC BY 4.0 https://zenodo.org/records/1285212
+论文 A Study of Instrument-wise Onset Detection in Beijing Opera Percussion Ensembles (ICASSP 2014)，https://doi.org/10.1109/ICASSP.2014.6853981
+
+令旗、披风、衣甲与远雷
+leonelmail，Cloth Flapping On A Clothesline Thickly，https://freesound.org/s/330638/
+craigsmith，R26-20-Foley Saddle Leather and Chains，https://freesound.org/s/481925/
+sarson，Distant Thunder.wav，https://freesound.org/s/195522/
+三份原录音均按 CC0 提供。本作剪辑、滤波并混合原声，用于走步、翻旗、蓄势和终式的舞台拟音。
